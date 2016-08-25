@@ -25,4 +25,4 @@ statesEngine->Init ();
 context_->RegisterSubsystem (statesEngine);
 statesEngine->SetupState (Urho3D::SharedPtr <StatesEngine::StateObjectsManager> (new StatesEngine::StateObjectsManager (context_)));
 ```
-**It's all! Now you can use StatesEngine in your project!**
+**It's all! Now you can [use StatesEngine](https://github.com/KonstantinTomashevich/states-engine-for-urho3d/wiki/How-to-use%3F) in your project!**
