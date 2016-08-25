@@ -35,4 +35,4 @@ make test
 ```
 make install
 ```
-**It's all! Now you ready to [integrate StatesEngine to your project!](https://github.com/KonstantinTomashevich/states-engine-for-urho3d/wiki/How-to-integrate%3F)
+**It's all! Now you ready to [integrate StatesEngine to your project!](https://github.com/KonstantinTomashevich/states-engine-for-urho3d/wiki/How-to-integrate%3F)**
