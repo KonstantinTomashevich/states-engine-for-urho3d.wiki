@@ -1,3 +1,8 @@
+**Requirments.**
+* Git.
+* CMake.
+* Urho3D SDK.
+
 **Step 1. Clone repo and go to repo directory.**
 ```
 git clone https://github.com/KonstantinTomashevich/states-engine-for-urho3d.git
