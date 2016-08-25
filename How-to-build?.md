@@ -17,7 +17,7 @@ Example:
 ```
 sh cmake_codeblocks.sh build -DSTATES_ENGINE_LIB_TYPE=STATIC -DSTATES_ENGINE_ENABLE_TESTING=1 -DSTATES_ENGINE_ENABLE_ASSERTION=1 -DCMAKE_INSTALL_PREFIX=../SDK -DSTATES_ENGINE_INSTALL=1
 ```
-**Step 3. Build. **
+**Step 3. Build.**
 ```
 cd build
 make
