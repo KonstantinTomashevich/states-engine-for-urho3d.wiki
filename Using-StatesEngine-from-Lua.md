@@ -1,4 +1,4 @@
-### Because Lua does not support Object Oriented Design, StatesEngine Lua API has some changes.
+**Because Lua does not support Object Oriented Design, StatesEngine Lua API has some changes.**
 
 **How to get StatesEngineSubsystem?**
 ```lua
