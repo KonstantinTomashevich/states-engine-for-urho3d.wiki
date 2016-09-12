@@ -90,4 +90,19 @@ function _G.TestLuaObjectClass:Dispose ()
     self.lastDisposeReturn_ = true -- C++ will recieve this as return
     return true
 end
+
+-- There are 3 ways to create LuaStateObject.
+
+-- Way 1, create using StateObjectsManager function
+local myObject1 = GetStatesEngine ():GetState ():CreateLuaStateObject ("_G.TestLuaObjectClass", "\"Hello, world!\", {\"val1\" = 427, \"val2\" = 759}")
+
+-- Way 2, create LuaStateObject using StateObjectsManager::Create and configure it.
+local myObject2 = GetStatesEngine ():GetState ():Create ("LuaStateObject")
+myObject2:CreateObject ("_G.TestLuaObjectClass", "\"Hello, world!\", {\"val1\" = 427, \"val2\" = 759}")
+myObject2:Init ()
+
+-- Way 3, do all manually
+local myObject3 = StatesEngine.LuaStateObject:new (context)
+myObject3:CreateObject ("_G.TestLuaObjectClass", "\"Hello, world!\", {\"val1\" = 427, \"val2\" = 759}")
+GetStatesEngine ():GetState ():Add (myObject3)
 ```
