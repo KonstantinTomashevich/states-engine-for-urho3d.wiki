@@ -43,3 +43,44 @@ StateObject has 3 pure virtual methods: Init (), Update (timeStep) and Dispose (
 * Update (timeStep) called each frame if object's ready_ setted to true and object's isWillBeUpdated_ setted to true.
 * In Dispose () you will dispose object's variables and set them to "clear" state.
 * Object can remove itself from parent StateObjectsHub/StateObjectsManager by setting isWillBeDeleted_ = true. After updating of all objects StateObjectsHub/StateObjectsManager will call Dispose () of this object and remove it from objects vector.
+
+## Using StatesEngine from Lua
+Because Lua does not support Object Oriented Design, StatesEngine Lua API has some changes.
+
+**How to get StatesEngineSubsystem?**
+```lua
+-- This function returns StatesEngineSubsystem same as context_->GetSubsystem <StatesEngineSubsystem> () in C++.
+GetStatesEngine ()
+```
+
+**How to create StateObject using only lua code?**
+```lua
+-- Firstly we will create our class using 'Class' function, our class will inherit '_G.StatesEngine_LuaStateObjectInstance'
+_G.TestLuaObjectClass = Class (_G.StatesEngine_LuaStateObjectInstance)
+
+-- Add constructor function
+function _G.TestLuaObjectClass:Construct (firstValue, secondValue)
+    _G.StatesEngineUtils.LuaStateObjectInstance.Construct (self)
+    self.firstValue_ = firstValue
+    self.secondValue_ = secondValue
+end
+
+-- Implement StateObject's Init, Update and Dispose
+function _G.TestLuaObjectClass:Init ()
+    -- do what you need
+    self.lastInitReturn_ = true -- C++ will recieve this as return
+    return true
+end
+
+function _G.TestLuaObjectClass:Update (timeStep)
+    -- do what you need
+    self.lastUpdateReturn_ = true -- C++ will recieve this as return
+    return true
+end
+
+function _G.TestLuaObjectClass:Dispose ()
+    -- do what you need
+    self.lastDisposeReturn_ = true -- C++ will recieve this as return
+    return true
+end
+```
