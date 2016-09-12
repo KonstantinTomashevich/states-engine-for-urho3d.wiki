@@ -66,6 +66,13 @@ function _G.TestLuaObjectClass:Construct (firstValue, secondValue)
 end
 
 -- Implement StateObject's Init, Update and Dispose
+-- You object can access to this vars:
+--     self.ready_ -- access to ready_ of LuaStateObject.
+--     self.isWillBeUpdated_ -- access to isWillBeUpdated_ of LuaStateObject.
+--     self.isWillBeDeleted_ -- !writeonly! access tp isWillBeDeleted_ of LuaStateObject.
+--     self.parent_ -- !readonly! access to parent_ of LuaStateObject.
+--     self.cxxObject_ -- !readonly! pointer to your LuaStateObject, which handles this lua state object instance.
+
 function _G.TestLuaObjectClass:Init ()
     -- do what you need
     self.lastInitReturn_ = true -- C++ will recieve this as return
