@@ -106,3 +106,23 @@ local myObject3 = StatesEngine.LuaStateObject:new (context)
 myObject3:CreateObject ("_G.TestLuaObjectClass", "\"Hello, world!\", {\"val1\" = 427, \"val2\" = 759}")
 GetStatesEngine ():GetState ():Add (myObject3)
 ```
+**How to get lua table of my LuaStateObject?**
+```lua
+-- All lua state object instances stored to _G.StatesEngineUtils.LuaStateObjects.
+_G.StatesEngineUtils.LuaStateObjects [myObject:GetObjectName ()]
+```
+
+**Some additional StateObjectsManager functions for easier work from Lua.**
+```lua
+-- Because StatesEngine uses Urho3D::SharedPtrs, but Lua does not support them, second bool parameter added to this functions:
+StatesEngineSubsystem:SetupState (state, isKeepPrevious)
+StatesObjectsManager:Remove (stateObject, isKeepThisStateObject)
+StatesObjectsManager:RemoveAll (cxxTypeName, isKeepThem)
+SceneContainer:Set (urho3dScene, isKeepPrevious)
+-- By default this second parameter is false, but if it true, objects !will not! be deleted. It can be used if your LuaStateObject used only in Lua, but you want to save it from deleting.
+
+-- Added StateObjectsManager functions for getting LuaStateObject by typeName of it's lua instance, for example by _G.TestObject.
+StateObjectsManager::GetByLuaTypeName (luaTypeName)
+StateObjectsManager::GetAllByLuaTypeName (luaTypeName)
+StateObjectsManager::RemoveAllByLuaTypeName (luaTypeName, isKeepThem)
+```
